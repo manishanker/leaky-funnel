@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "title": "Acme Notes — The Leaking Funnel",
+    "subtitle": "Signups up <strong>62% QoQ</strong>. Week-1 retention down from <strong>22% → 11%</strong>.",
+    "suspects": [
+      { "label": "CEO: ship more templates" },
+      { "label": "Head of Growth: \"acquisition is fine\"" },
+      { "label": "Junior PM: built the real dashboard", "alert": true },
+      { "label": "Designer: redesigned onboarding 6 months ago" }
+    ]
+  },
+  "kpis": {
+    "vanity": [
+      { "label": "Signups (this quarter)", "value": "184,210", "delta": "▲ 62% QoQ", "tone": "good" },
+      { "label": "CAC",                    "value": "$3.20",   "delta": "▼ 22% QoQ", "tone": "good" },
+      { "label": "\"Activation\" (any note created)", "value": "82%", "delta": "▲ 3pp QoQ", "tone": "good" },
+      { "label": "App Store rating",       "value": "4.5 ★",   "delta": "— stable",  "tone": "good" }
+    ],
+    "truth": [
+      { "label": "Week-1 retention",                "value": "11%",  "delta": "▼ from 22%",                  "tone": "bad"  },
+      { "label": "Daily active / weekly active",    "value": "0.18", "delta": "▼ from 0.34 post-redesign",   "tone": "bad"  },
+      { "label": "Real activation: 5 notes / wk-1", "value": "16%",  "delta": "predicts 68% retention",       "tone": "warn" },
+      { "label": "Payback period",                  "value": "14 mo","delta": "▼ unit economics underwater", "tone": "bad"  }
+    ]
+  },
+  "installs": {
+    "labels": ["D-90","D-80","D-70","D-60","D-50","D-40","D-30","D-20","D-10","D-0"],
+    "values": [1100, 1280, 1340, 1420, 1610, 1790, 1880, 2010, 2240, 2410]
+  },
+  "channels": {
+    "labels": ["Paid Search","SEO","Twitter","Newsletter","Referral"],
+    "values": [38, 28, 14, 12, 8]
+  },
+  "activation": {
+    "labels": ["Official: any note created", "Real: 5 notes / wk-1"],
+    "reach":     [82, 16],
+    "retention": [11, 68]
+  },
+  "push": {
+    "labels": ["Aug","Sep","Oct","Nov","Dec","Jan","Feb","Mar","Apr","May"],
+    "values": [48, 47, 49, 30, 26, 24, 22, 21, 20, 20],
+    "redesignIndex": 3
+  },
+  "retention": {
+    "labels": ["Aug","Sep","Oct","Nov","Dec","Jan","Feb","Mar","Apr","May"],
+    "values": [22, 21, 22, 14, 13, 12, 11, 11, 11, 11],
+    "redesignIndex": 3
+  },
+  "funnel": {
+    "steps":  ["Sign up","Verify email","Create workspace","Push permission ask","First note","5 notes in week 1","Day-7 return"],
+    "before": [100, 92, 84, 80, 71, 32, 22],
+    "after":  [100, 90, 80, 70, 58, 16, 11]
+  },
+  "prescription": [
+    "<strong>Redefine activation</strong> as <em>5 notes in week 1</em> — the metric that predicts retention.",
+    "<strong>Promote the retention dashboard</strong> to the all-hands. Demote signup count.",
+    "<strong>A/B test reverting</strong> the push permission to the verify-email step.",
+    "<strong>30/60/90 post-launch reviews</strong> are mandatory after any onboarding change.",
+    "<strong>One report</strong> for acquisition + retention. No more separate tabs."
+  ]
+}

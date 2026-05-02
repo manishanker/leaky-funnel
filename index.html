@@ -11,14 +11,14 @@
 <header class="hero">
   <div class="hero-inner">
     <div class="badge">Case File V · Meditation App</div>
-    <h1>The Leaking Funnel</h1>
-    <p class="sub">Downloads up <strong>40% QoQ</strong>. Week-1 retention down from <strong>19% → 9%</strong>. The team is celebrating the wrong tab.</p>
-    <div class="suspects">
-      <span class="chip">CEO: ship more content</span>
-      <span class="chip">Head of Growth: "not my problem"</span>
-      <span class="chip alert">Junior PM: built the real dashboard</span>
-      <span class="chip">Designer: moved the push ask to screen 8</span>
+    <h1 id="heroTitle">The Leaking Funnel</h1>
+    <p class="sub" id="heroSub"></p>
+    <div class="suspects" id="suspects"></div>
+    <div class="hero-actions">
+      <button class="btn" id="openDataPanel">⤴ Upload your data</button>
+      <button class="btn ghost" id="downloadTemplate">⬇ Download JSON template</button>
     </div>
+    <div class="data-source" id="dataSource">Showing demo data.</div>
   </div>
 </header>
 
@@ -33,29 +33,7 @@
     <div class="tab-banner vanity-banner">
       You are looking at the dashboard leadership reviews every Monday. Everything looks great.
     </div>
-
-    <div class="kpi-grid">
-      <div class="kpi good">
-        <div class="kpi-label">Installs (this quarter)</div>
-        <div class="kpi-value">412,830</div>
-        <div class="kpi-delta">▲ 40.2% QoQ</div>
-      </div>
-      <div class="kpi good">
-        <div class="kpi-label">Cost per install</div>
-        <div class="kpi-value">$1.42</div>
-        <div class="kpi-delta">▼ 18% QoQ</div>
-      </div>
-      <div class="kpi good">
-        <div class="kpi-label">"Activation" (30s+ listen)</div>
-        <div class="kpi-value">78%</div>
-        <div class="kpi-delta">▲ 2pp QoQ</div>
-      </div>
-      <div class="kpi good">
-        <div class="kpi-label">App Store rating</div>
-        <div class="kpi-value">4.6 ★</div>
-        <div class="kpi-delta">— stable</div>
-      </div>
-    </div>
+    <div class="kpi-grid" id="vanityKpis"></div>
 
     <div class="card">
       <h3>Daily installs · last 90 days</h3>
@@ -77,39 +55,17 @@
     <div class="tab-banner truth-banner">
       Built by Ezra (Junior PM) on weekends. Never reviewed in standup. This is what is actually happening.
     </div>
-
-    <div class="kpi-grid">
-      <div class="kpi bad">
-        <div class="kpi-label">Week-1 retention</div>
-        <div class="kpi-value">9%</div>
-        <div class="kpi-delta">▼ from 19% (1y ago)</div>
-      </div>
-      <div class="kpi bad">
-        <div class="kpi-label">Push opt-in</div>
-        <div class="kpi-value">22%</div>
-        <div class="kpi-delta">▼ from 51% post-redesign</div>
-      </div>
-      <div class="kpi warn">
-        <div class="kpi-label">Real activation: 3 meditations / wk-1</div>
-        <div class="kpi-value">14%</div>
-        <div class="kpi-delta">predicts 71% retention</div>
-      </div>
-      <div class="kpi bad">
-        <div class="kpi-label">LTV / CAC</div>
-        <div class="kpi-value">0.7</div>
-        <div class="kpi-delta">▼ unit economics underwater</div>
-      </div>
-    </div>
+    <div class="kpi-grid" id="truthKpis"></div>
 
     <div class="card">
       <h3>The activation metric is lying</h3>
-      <p class="card-sub">Official activation = "listened 30+ seconds." It hits 78% and predicts <strong>zero</strong> retention. The real leading indicator is "completed 3 meditations in week 1" — at just 14% of users, but those users retain at 71%.</p>
+      <p class="card-sub">Compare reach (% of users who hit the metric) to week-1 retention of those users. The "real" activation reaches fewer users but predicts retention much more reliably.</p>
       <canvas id="activationChart" height="110"></canvas>
     </div>
 
     <div class="card alert-card">
-      <h3>The smoking gun: push opt-in collapsed 8 months ago</h3>
-      <p class="card-sub">Pippa's onboarding redesign moved the push-permission prompt from screen 2 → screen 8. Most users churn before reaching it. No push = no habit loop = no retention. This was never reviewed post-launch.</p>
+      <h3>The smoking gun: push opt-in by month</h3>
+      <p class="card-sub">The dashed line marks the redesign launch. Push opt-in collapses immediately after — and was never reviewed post-launch.</p>
       <canvas id="pushChart" height="110"></canvas>
     </div>
 
@@ -126,20 +82,55 @@
 
     <div class="prescription">
       <h3>Workflow fix</h3>
-      <ol>
-        <li><strong>Redefine activation</strong> as "3 meditations in week 1" — the only metric that predicts retention.</li>
-        <li><strong>Promote this dashboard</strong> to the Monday standup. Demote the install/CPI tab.</li>
-        <li><strong>A/B test reverting push permission</strong> to screen 2, or trigger after meditation #1.</li>
-        <li><strong>Mandate post-launch metric review</strong> — every redesign gets a 30/60/90-day retention readout.</li>
-        <li><strong>Pair acquisition with retention</strong> in one report. Growth wins cannot be celebrated without their downstream cost.</li>
-      </ol>
+      <ol id="prescription"></ol>
     </div>
   </section>
 </main>
 
+<!-- ========== DATA PANEL (slide-in) ========== -->
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-hidden="true">
+  <div class="drawer-header">
+    <h2>Data</h2>
+    <button class="icon-btn" id="closeDrawer" aria-label="Close">✕</button>
+  </div>
+
+  <div class="drawer-body">
+    <p class="muted">Upload a JSON file matching the schema, or paste JSON below. Data is stored only in your browser (localStorage) — nothing is sent to a server.</p>
+
+    <div class="drawer-section">
+      <label class="file-label">
+        <input type="file" id="fileInput" accept="application/json,.json" hidden />
+        <span class="btn block">📁 Choose JSON file…</span>
+      </label>
+      <div class="file-name muted" id="fileName">No file chosen</div>
+    </div>
+
+    <div class="drawer-section">
+      <label for="pasteArea" class="muted">…or paste JSON</label>
+      <textarea id="pasteArea" rows="10" spellcheck="false" placeholder='{"kpis": {...}, "installs": {...}, ...}'></textarea>
+      <button class="btn block primary" id="applyPaste">Apply pasted JSON</button>
+    </div>
+
+    <div class="drawer-section row">
+      <button class="btn" id="downloadCurrent">⬇ Download current data</button>
+      <button class="btn ghost" id="resetData">↺ Reset to demo</button>
+    </div>
+
+    <div class="drawer-section">
+      <details>
+        <summary>Schema reference</summary>
+        <pre class="schema" id="schemaRef"></pre>
+      </details>
+    </div>
+
+    <div class="drawer-msg" id="drawerMsg" hidden></div>
+  </div>
+</aside>
+
 <footer>
   <p>Open source · MIT · <a href="https://github.com/manishanker/leaky-funnel" target="_blank" rel="noopener">github.com/manishanker/leaky-funnel</a></p>
-  <p class="muted">All data is illustrative. Inspired by the GrowthX AI Mystery Game, Case V.</p>
+  <p class="muted">All demo data is illustrative. Inspired by the GrowthX AI Mystery Game, Case V.</p>
 </footer>
 
 <script src="data.js"></script>
